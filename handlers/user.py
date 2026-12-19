@@ -82,31 +82,12 @@ async def referral_link(user_id: int, bot: Bot) -> str:
 async def welcome(m, bot, db, user=None, state=None, edit_message_id=None):
     user = user or m.from_user
     text = (f"Salom, {user.first_name}! Xavfli Hudud’ga xush kelibsiz!\n\n"
-            + ("Videolarni tomosha qilish uchun «Mini App ochish» tugmasini bosing va o‘zingizga yoqqan "
-               "videoni tanlang!" if MINI_APP_URL else
-               "Videolarni tomosha qilish uchun maxsus kanalimizga kiring va o‘zingizga yoqqan videoni "
-               "tanlab, «Videoni ko‘rish» tugmasini bosing!"))
-    today = dt.date.today()
-    if today.month == 12 or (today.month == 1 and today.day <= 15):  # Yangi yil mavsumi
-        text += "\n\n🎄 Yangi yil bilan! Baxt va omad tilaymiz ❄️"
-    special = await db.special_channel()
+            "Videolarni tomosha qilish uchun mini ilovaga kiring va o‘zingizga yoqqan videoni tanlab, "
+            "«Ko‘rish» tugmasini bosing!")
     rows = []
-    if special:
-        url = special["join_url"]
-        if not url:
-            try:
-                chat = await bot.get_chat(special["channel_id"])
-                if chat.username:
-                    url = f"https://t.me/{chat.username}"
-            except Exception:
-                pass
-        if url:
-            rows.append([InlineKeyboardButton(text="Kanalga kirish", url=url),
-                         InlineKeyboardButton(text="Asosiy menyu", callback_data="umenu:home")])
-    if not rows:
-        rows.append([InlineKeyboardButton(text="Asosiy menyu", callback_data="umenu:home")])
     if MINI_APP_URL:
-        rows.insert(0, [InlineKeyboardButton(text="Mini App ochish", web_app=WebAppInfo(url=MINI_APP_URL))])
+        rows.append([InlineKeyboardButton(text="Mini app", web_app=WebAppInfo(url=MINI_APP_URL))])
+    rows.append([InlineKeyboardButton(text="Asosiy menyu", callback_data="umenu:home")])
     markup = InlineKeyboardMarkup(inline_keyboard=rows)
     msg = None
     unchanged = False
