@@ -2,7 +2,7 @@
 'use strict';
 const tg = window.Telegram?.WebApp;
 tg?.ready(); tg?.expand();
-try { tg?.setHeaderColor('#f7f2fa'); tg?.setBackgroundColor('#f7f2fa'); } catch (_) {}
+try { tg?.setHeaderColor('#0c0513'); tg?.setBackgroundColor('#0c0513'); tg?.setBottomBarColor?.('#0c0513'); } catch (_) {}
 const initData = tg?.initData || '';
 const $ = id => document.getElementById(id);
 const state = { page: 'home', me: null, stack: [], homeAt: 0, saved: null, ref: null };
