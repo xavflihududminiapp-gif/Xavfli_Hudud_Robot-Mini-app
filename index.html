@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2fa"><title>XAVFLI HUDUD</title>
+<link rel="stylesheet" href="/style.css?v=20"><link rel="stylesheet" href="/newyear.css?v=2"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><img src="/logo.png?v=4" class="brand-logo" alt="XAVFLI HUDUD"></header>
+<main>
+<section id="home-page" class="page">
+<div id="banner-wrap" class="banner-wrap hidden"><img id="banner-image" alt="Banner"><video id="banner-video" class="hidden" autoplay loop muted playsinline></video></div>
+<div id="home-body"><div class="loading">Yuklanmoqda...</div></div>
+</section>
+
+<section class="page hidden" id="videos-page">
+<h2 class="page-title">Videolar</h2>
+<div class="segmented"><div class="segmented-in"><button class="seg active" data-k="paid">Pullik</button><button class="seg" data-k="free">Bepul</button></div></div>
+<div id="videos-host"></div>
+</section>
+
+<section class="page hidden" id="help-page">
+<h2 class="page-title">Yordam</h2>
+<div class="panel help-panel"><p class="muted">Hisobni to‘ldirish, VIP obuna yoki videolar bo‘yicha savolingiz bo‘lsa, administrator bilan bog‘laning.</p><button id="contact-admin" class="primary-btn">Administrator bilan bog‘lanish</button></div>
+</section>
+
+<section class="page hidden" id="referral-page">
+<div class="sub-head"><button class="back-btn" data-goto="profile"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Orqaga</button></div>
+<div class="panel" id="referral-panel"><span class="eyebrow">PUL ISHLASH</span><h3 class="panel-title">Referral tizimi</h3><div id="referral-body"><div class="loading">Yuklanmoqda...</div></div></div>
+</section>
+
+<section class="page hidden" id="about-page">
+<div class="sub-head"><button class="back-btn" data-goto="profile"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Orqaga</button></div>
+<h2 class="page-title">Bot haqida</h2><div id="about-body"><div class="loading">Yuklanmoqda...</div></div>
+</section>
+
+<section class="page hidden" id="topup-page">
+<div class="sub-head"><button class="back-btn" data-goto="profile"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Orqaga</button></div>
+<h2 class="page-title">Hisobni to‘ldirish</h2><p class="muted">To‘ldirmoqchi bo‘lgan summangizni kiriting va to‘lov chekini yuboring.</p>
+<div class="panel"><label for="topup-amount">To‘lov summasi (so‘m)</label><input id="topup-amount" type="number" min="1" placeholder="Masalan: 50000">
+<div id="payment-card" class="card-number">Karta ma’lumoti yuklanmoqda...</div><button id="copy-card" class="secondary-btn">Karta raqamini nusxalash</button>
+<label for="receipt-file" class="file-label">To‘lov chekini rasm sifatida tanlang</label><input id="receipt-file" type="file" accept="image/*"><button id="send-receipt" class="primary-btn">Chekni yuborish</button><p class="muted small" id="topup-hint"></p></div>
+</section>
+
+<section class="page hidden" id="vip-page"><div class="sub-head"><button class="back-btn" data-goto="profile"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Orqaga</button></div>
+<h2 class="page-title">VIP obuna</h2><p class="muted">Tarifni tanlang. To‘lov mavjud balansingizdan yechiladi.</p>
+<div id="vip-plans" class="plans"><div class="loading">Tariflar yuklanmoqda...</div></div>
+<div class="panel balance-line">Balansingiz: <b id="vip-balance">—</b> so‘m</div></section>
+
+<section class="page hidden" id="saved-page"><h2 class="page-title">Saqlanganlar</h2><p class="muted">Saqlash tugmasini bosgan videolaringiz shu yerda turadi.</p><div id="saved-host"></div></section>
+
+<section class="page hidden" id="profile-page">
+<div class="profile-card"><div class="avatar" id="avatar">X</div><div><span class="eyebrow">PROFIL</span><h2 id="profile-name">Yuklanmoqda</h2><p id="profile-username">Telegram foydalanuvchisi</p></div></div>
+<div class="stats-grid">
+<div class="stat-card"><span>Balans</span><b id="profile-balance">—</b><small>so‘m</small></div>
+<div class="stat-card"><span>VIP holati</span><b id="profile-vip">—</b><small id="profile-expiry"></small></div>
+<div class="stat-card"><span>Do‘stlar</span><b id="profile-referrals">—</b><small>taklif qilingan</small></div>
+<div class="stat-card"><span>Referral balans</span><b id="profile-ref-balance">—</b><small>so‘m</small></div>
+</div>
+<div class="action-grid">
+<button class="act-btn" data-goto="topup">Hisobni to‘ldirish</button>
+<button class="act-btn" data-goto="referral">Pul ishlash</button>
+<button class="act-btn" data-goto="vip">VIP sotib olish</button>
+<button class="act-btn" data-goto="about">Bot haqida</button>
+</div>
+</section>
+</main>
+</div>
+
+<div id="subview" class="subview hidden"></div>
+
+<nav class="bottom-nav" aria-label="Asosiy navigatsiya">
+<button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><small>Bosh sahifa</small></button>
+<button class="nav-item" data-page="videos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.5 9.5v5l4.2-2.5z"/></svg><small>Videolar</small></button>
+<button class="nav-item" data-page="saved"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg><small>Saqlanganlar</small></button>
+<button class="nav-item" data-page="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.8"/><circle cx="12" cy="16.8" r=".6"/></svg><small>Yordam</small></button>
+<button class="nav-item" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><small>Profil</small></button>
+</nav>
+
+<div id="sub-gate" class="sub-gate hidden"><div class="sub-card"><span class="eyebrow">MAJBURIY A’ZOLIK</span><h2>Kanallarga obuna bo‘ling</h2><p class="muted">Mini App’dan foydalanish uchun quyidagi kanallarga a’zo bo‘ling, so‘ng «Tekshirish» tugmasini bosing.</p><div id="sub-channels"></div><button id="sub-check" class="primary-btn">Tekshirish</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js?v=20"></script>
+<script src="/newyear.js?v=1"></script>
+</body>
+</html>
