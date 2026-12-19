@@ -65,7 +65,17 @@ function loadImage(path) {
 function hydrate(root) {
   root.querySelectorAll('img[data-src]').forEach(img => {
     const p = img.dataset.src; img.removeAttribute('data-src');
-    loadImage(p).then(u => { img.onload = () => img.classList.add('loaded'); img.src = u; }).catch(() => {});
+    loadImage(p).then(u => {
+      img.onload = () => {
+        img.classList.add('loaded');
+        // studio logolari: kvadratga yaqin bo'lsa ramkani to'ldiradi, cho'zinchoq bo'lsa kesilmaydi
+        if (img.closest('.studio-card, .studio-logo, .cast-item.studio')) {
+          const r = img.naturalWidth / img.naturalHeight;
+          if (!(r > 0.8 && r < 1.25)) img.classList.add('fit-contain');
+        }
+      };
+      img.src = u;
+    }).catch(() => {});
   });
 }
 

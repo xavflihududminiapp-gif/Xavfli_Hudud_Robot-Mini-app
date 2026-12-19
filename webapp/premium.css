@@ -1,0 +1,124 @@
+/* XAVFLI HUDUD — Premium dizayn qatlami (v25). Ranglar: oq, to'q binafsha, shampan oltin */
+:root{--ink:#1d0a28;--plum:#351044;--plum2:#4d1a63;--amber:#c9a96a;--amber2:#ead7a8;--mist:#f6f2f9;--hair:#ebe4f1;--sub:#7d7288;
+--shadow-s:0 1px 2px rgba(29,10,40,.05),0 6px 16px rgba(53,16,68,.07);--shadow-m:0 2px 4px rgba(29,10,40,.05),0 14px 32px rgba(53,16,68,.13);
+--btn:linear-gradient(160deg,#4d1a63,#2b0c39);--btn-sh:0 1px 0 rgba(255,255,255,.18) inset,0 10px 22px rgba(43,12,57,.28)}
+html,body{background:#fff;color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.eyebrow{display:none!important}
+.app-shell{padding:0 18px 36px}
+.page{padding:20px 0 28px}
+.page-title,h2{font-size:26px;line-height:1.15;letter-spacing:-.8px;font-weight:800;color:var(--ink);margin:8px 0 12px}
+.muted{font-size:13.5px;line-height:1.65;color:var(--sub)}
+.loading,.empty{color:var(--sub);font-size:13px;padding:56px 12px}
+
+/* bo'limlar */
+.block{margin-top:32px}
+.block-head{margin-bottom:14px}
+.block-head h2{font-size:20px;letter-spacing:-.5px;font-weight:800;color:var(--ink);margin:0}
+.carousel{gap:14px;padding:4px 18px 18px;margin:0 -18px;scroll-padding:0 18px;scroll-snap-type:x proximity}
+.carousel>.poster{flex-basis:150px}
+
+/* kartalar */
+.poster{border:0;border-radius:20px;background:var(--mist);box-shadow:var(--shadow-m);transition:transform .18s ease,box-shadow .18s ease}
+.poster:active{transform:scale(.97);box-shadow:var(--shadow-s)}
+.poster-shade{background:linear-gradient(to top,rgba(20,6,28,.92) 0%,rgba(20,6,28,.5) 34%,transparent 66%)}
+.poster-info{padding:12px 12px 13px}
+.poster-info h3{font-size:13px;line-height:1.3;font-weight:750;letter-spacing:-.1px;margin:0 0 4px;text-shadow:none}
+.poster-meta{font-size:10.5px;gap:10px;color:rgba(255,255,255,.78)}
+.poster-role{font-size:10.5px;color:var(--amber2);font-weight:700}
+.poster-ph{color:rgba(53,16,68,.12)}
+.model-grid{gap:12px}
+.model-grid .poster{border-radius:18px}
+
+/* Premium belgisi: to'q shisha + shampan oltin */
+.kind-tag,.kind-pill{background:rgba(24,8,33,.74)!important;border:1px solid rgba(201,169,106,.55)!important;color:var(--amber2)!important;box-shadow:0 4px 12px rgba(20,6,28,.28)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.kind-tag svg,.kind-pill svg{fill:var(--amber)!important;filter:none!important}
+.kind-tag b,.kind-pill b{color:var(--amber2);font-weight:800}
+
+/* Barchasi */
+.more-card{border:1.5px dashed #d8c9e3;background:var(--mist);box-shadow:none;gap:14px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.more-arrow{width:48px;height:48px;background:var(--btn);color:var(--amber2);box-shadow:var(--btn-sh);font-size:21px}
+.more-card b{font-size:13.5px;color:var(--plum);font-weight:800}
+
+/* banner */
+.banner-wrap{margin:4px 0 0;border-radius:24px;border:0;box-shadow:var(--shadow-m)}
+.banner-wrap img,.banner-wrap video{max-height:220px}
+
+/* qidiruv */
+input.search{min-height:52px!important;padding:14px 16px 14px 48px!important;background-color:var(--mist)!important;border:1.5px solid transparent!important;border-radius:16px!important;box-shadow:none!important;font-size:14.5px!important;font-weight:600;color:var(--ink)!important;transition:border-color .2s,background-color .2s,box-shadow .2s}
+input.search:focus{background-color:#fff!important;border-color:var(--plum)!important;box-shadow:0 0 0 4px rgba(53,16,68,.09)!important}
+
+/* segment: Pullik / Bepul */
+.segmented-in{background:var(--mist);border:0;box-shadow:none;padding:4px;border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.seg{padding:11px 26px;border-radius:12px;font-size:13.5px;font-weight:750;color:var(--sub)}
+.seg.active{background:var(--btn);color:var(--amber2);box-shadow:var(--btn-sh)}
+.seg:not(.active){border:0!important}
+
+/* tugmalar */
+.primary-btn,.btn-watch{border-radius:16px;padding:16px;font-size:14.5px;font-weight:750;letter-spacing:0;background:var(--btn)!important;box-shadow:var(--btn-sh);transition:transform .15s}
+.primary-btn:active,.btn-watch:active,.act-btn:active{transform:scale(.97)}
+.btn-watch{margin-top:0;flex:1}
+.secondary-btn,.ghost-btn,.q-btn{border:1.5px solid var(--hair)!important;background:#fff!important;color:var(--plum)!important;border-radius:14px;font-weight:750;box-shadow:none}
+.ghost-btn.on{background:var(--plum)!important;border-color:var(--plum)!important;color:var(--amber2)!important}
+.ghost-btn.on svg{fill:var(--amber)}
+.act-btn{background:var(--mist)!important;color:var(--plum);border:1.5px solid var(--hair);border-radius:18px;padding:18px 8px;font-size:13.5px;font-weight:750;box-shadow:none}
+.act-btn:nth-child(1),.act-btn:nth-child(3){background:var(--btn)!important;color:#fff;border:0;box-shadow:var(--btn-sh)}
+.back-btn,.round-back{border-radius:14px}
+
+/* panellar va maydonlar */
+.panel{border:1px solid var(--hair);border-radius:22px;background:#fff;box-shadow:var(--shadow-s);backdrop-filter:none;-webkit-backdrop-filter:none;padding:18px}
+.panel label,.file-label{font-size:12.5px;font-weight:700;color:var(--ink)}
+.panel input[type=number],.panel input[type=file]{background:var(--mist);border:1.5px solid transparent;border-radius:14px;padding:14px;font-size:14.5px;font-weight:600}
+.panel input[type=number]:focus{outline:0;background:#fff;border-color:var(--plum)}
+.card-number{margin:14px 0 10px;padding:18px;border-radius:18px;background:linear-gradient(145deg,#3a1250,#1f0a2b);color:var(--amber2);font-weight:700;letter-spacing:.06em;line-height:1.6;word-break:break-word;box-shadow:var(--shadow-m)}
+
+/* profil: bitta esda qoladigan to'q karta */
+.profile-card{padding:20px;border:0;border-radius:24px;background:linear-gradient(145deg,#3d1553,#1c0929);box-shadow:var(--shadow-m);gap:16px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.avatar{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid var(--amber);color:var(--amber2);box-shadow:none;font-size:24px}
+.profile-card h2{color:#fff;font-size:20px;margin:0 0 4px;letter-spacing:-.4px}
+.profile-card p{color:rgba(255,255,255,.62);font-size:12px}
+.stats-grid{gap:12px}
+.stat-card{padding:16px;border:1px solid var(--hair);border-radius:20px;background:#fff;box-shadow:var(--shadow-s);backdrop-filter:none;-webkit-backdrop-filter:none}
+.stat-card span{font-size:11.5px;color:var(--sub);font-weight:650}
+.stat-card b{font-size:21px;letter-spacing:-.5px;color:var(--ink);margin:10px 0 3px;font-weight:800}
+.stat-card small{font-size:11px;color:var(--sub)}
+.action-grid{gap:12px}
+
+/* tariflar */
+.plan{border:1px solid var(--hair)!important;border-radius:22px!important;background:#fff!important;box-shadow:var(--shadow-s)!important;padding:20px 18px!important}
+.plan:before{width:4px;background:linear-gradient(180deg,#e2c98f,#b08d4c)}
+.plan strong{font-size:17px!important;letter-spacing:-.3px;color:var(--ink)}
+.balance-line{font-weight:650;color:var(--sub)}.balance-line b{color:var(--plum)}
+
+/* video sahifasi */
+.vd-fade{background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.85) 28%,transparent 100%)}
+.vd-body{margin-top:-40px}
+.vd-title{font-size:25px;line-height:1.2;letter-spacing:-.7px;font-weight:800;color:var(--ink)}
+.vd-stats{font-size:12.5px;font-weight:650;gap:12px}
+.vd-desc{font-size:14px;line-height:1.8;color:#4a3d55}
+.watch-row{gap:10px;margin-top:18px}
+.vote-pill{border:1.5px solid var(--hair);border-radius:14px;background:#fff;box-shadow:none}
+.vp-btn.on{background:var(--plum);color:var(--amber2)}
+.q-menu{border:1px solid var(--hair);border-radius:16px;background:#fff;box-shadow:var(--shadow-m)}
+.q-opt.on b{color:var(--plum)}
+.sub-title{font-size:16px;font-weight:800;letter-spacing:-.3px;color:var(--ink);margin:26px 0 12px}
+.cast-photo{border:2px solid #fff;box-shadow:0 0 0 1.5px var(--amber),var(--shadow-s)}
+.cast-name{font-size:11.5px;font-weight:700}
+.cast-tag{color:var(--sub);letter-spacing:0;font-weight:650}
+.md-name{font-size:27px;letter-spacing:-.8px;font-weight:800;color:var(--ink)}
+.md-role{color:var(--sub);letter-spacing:0;font-weight:700}
+.md-photo{border:0;border-radius:28px;box-shadow:var(--shadow-m)}
+
+/* pastki menyu: suzuvchi dok */
+.bottom-nav{left:14px;right:14px;max-width:652px;height:70px;bottom:calc(10px + var(--safe));padding:6px;border-radius:26px;background:rgba(255,255,255,.94);border:1px solid var(--hair);box-shadow:0 2px 6px rgba(29,10,40,.06),0 18px 40px rgba(29,10,40,.16);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.nav-item{border-radius:20px;color:#9a90a4;gap:4px;transition:background .22s,color .22s}
+.nav-item small{font-size:9.5px;font-weight:700}
+.nav-item.active{background:var(--btn)!important;color:var(--amber2);box-shadow:0 8px 18px rgba(43,12,57,.3)}
+.nav-item.active svg{filter:none}
+
+/* obuna oynasi va bildirishnoma */
+.sub-gate{background:rgba(255,255,255,.98)}
+.sub-card{border:1px solid var(--hair);border-radius:26px;box-shadow:var(--shadow-m)}
+.toast{border-radius:16px;font-weight:650;background:rgba(29,10,40,.96);border:1px solid rgba(201,169,106,.4)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -242,14 +242,15 @@ html,body{background:#fff;color:var(--text)}body{background:#fff;background-atta
 #vip-page .balance-line b{color:#351044;font-size:18px}
 @media(max-width:360px){.plan{padding:15px 13px!important}.plan button{min-width:88px;padding:11px 10px!important}}
 
-/* v24 — studio cards: keep square studio marks intact and give labels their own footer */
-.model-grid:has(.studio-card) .studio-card,
-.model-grid:has(.studio-card) .more-card{aspect-ratio:1/1!important;border-radius:18px!important}
-.studio-card{background:#fff!important;border:1px solid #e8dfed!important;box-shadow:0 5px 16px rgba(53,16,68,.08)!important}
-.studio-card .poster-ph{inset:10px 10px 54px!important;color:#bcaac8!important}
-.studio-card .poster-img{inset:10px 10px 54px!important;width:calc(100% - 20px)!important;height:calc(100% - 64px)!important;object-fit:contain!important;padding:12px!important;background:#fff!important;border-radius:12px!important}
+/* ===== Studio logolari: ramkaga to'liq moslash (v24) ===== */
+.studio-card{background:#1b0a23!important}
+.studio-card .poster-ph{inset:0 0 46px 0!important;background:#f5f1f8}
+.studio-card .poster-img{top:0!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:calc(100% - 46px)!important;padding:0!important;border-radius:0!important;object-fit:cover!important;background:#f5f1f8!important}
+.studio-card .poster-img.fit-contain{object-fit:contain!important;padding:12px!important}
 .studio-card .poster-shade{display:none!important}
-.studio-card .poster-info{position:absolute!important;left:0!important;right:0!important;bottom:0!important;min-height:48px!important;padding:8px 12px 10px!important;background:#fff!important;border-top:1px solid #f0eaf3!important}
-.studio-card .poster-info h3{color:#351044!important;text-shadow:none!important;font-size:13px!important;font-weight:800!important;margin:0 0 2px!important}
-.studio-card .poster-role{color:#897594!important;font-size:10px!important}
-.model-grid:has(.studio-card) .more-card{background:#faf8fc!important}
+.studio-card .poster-info{background:linear-gradient(135deg,#2c1038,#1b0a23);padding:7px 10px 8px!important}
+.studio-card .poster-info h3{-webkit-line-clamp:1!important;margin:0 0 1px!important}
+.studio-logo .poster-img{padding:0!important;object-fit:cover!important}
+.studio-logo .poster-img.fit-contain{padding:18px!important;object-fit:contain!important}
+.cast-item.studio .poster-img{padding:0!important;object-fit:cover!important}
+.cast-item.studio .poster-img.fit-contain{padding:7px!important;object-fit:contain!important}
