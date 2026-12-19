@@ -16,7 +16,7 @@ def main_menu():
             [("Bot haqida", "umenu:about")]]
     if MINI_APP_URL:
         return InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="Mini App ochish", web_app=WebAppInfo(url=MINI_APP_URL))],
+            [InlineKeyboardButton(text="Mini app", web_app=WebAppInfo(url=MINI_APP_URL))],
             *[[InlineKeyboardButton(text=t, callback_data=d) for t, d in row] for row in rows]
         ])
     return _menu(rows)
