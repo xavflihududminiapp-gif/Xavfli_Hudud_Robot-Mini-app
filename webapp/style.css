@@ -198,3 +198,197 @@ button,select,input{font-family:inherit}
 .cast-item.studio .cast-photo{border-radius:18px;border-color:var(--accent2)}
 .cast-item.studio .poster-img{object-fit:contain;padding:8px}
 .cast-tag{font-size:9px;color:var(--accent);font-weight:700;letter-spacing:.05em;margin-top:2px}
+
+
+/* =========================================================
+   XAVFLI HUDUD — CLEAN PREMIUM THEME
+   Layout and component positions intentionally preserved.
+   Palette: white 65%, deep purple 25%, light purple 10%.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg2:#f8f6fc;
+  --panel:#ffffff;
+  --panel2:#ffffff;
+  --line:#e9e3f1;
+  --text:#24172d;
+  --muted:#81758b;
+  --brand:#351044;
+  --brand2:#4b1760;
+  --accent:#a77ac5;
+  --accent2:#d9c4e8;
+  --glass:rgba(255,255,255,.96);
+  --glass-line:#ece6f2;
+  --glass-bg:#ffffff;
+  --glass-sh:0 5px 18px rgba(49,20,65,.055),0 0 0 1px rgba(49,20,65,.025);
+  --blur:blur(12px);
+  --btn:linear-gradient(135deg,#55206c 0%,#351044 100%);
+  --btn-sh:0 5px 13px rgba(53,16,68,.18),inset 0 1px 0 rgba(255,255,255,.16);
+}
+html,body{background:#fff!important;color:var(--text)}
+body{
+  background:#fff!important;
+  background-attachment:initial;
+}
+.app-shell{background:#fff}
+.topbar{
+  background:#fff;
+  border-bottom:1px solid #f0ebf4;
+  box-shadow:0 3px 12px rgba(49,20,65,.035);
+}
+.topbar::before,.topbar::after{display:none}
+.brand-logo{filter:none}
+.page-title,h2{color:var(--brand);letter-spacing:-.25px}
+.muted{color:#82768c}
+.eyebrow{color:#9870b3}
+.panel,.profile-card,.stat-card,.plan,.sub-card,.rules-box,.ref-stats div{
+  background:#fff;
+  border:1px solid #ece6f2;
+  box-shadow:0 4px 16px rgba(49,20,65,.045);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.panel{border-radius:18px}
+.primary-btn,.btn-watch,.act-btn,.plan button{
+  background:var(--btn);
+  box-shadow:var(--btn-sh);
+  border:0;
+  border-radius:13px;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.primary-btn:active,.btn-watch:active,.act-btn:active,.plan button:active{
+  transform:translateY(1px) scale(.99);
+  filter:brightness(1.06);
+}
+.secondary-btn,.ghost-btn,.back-btn,.q-btn,.vote-btn,.vote-pill,.card-number,.ref-link{
+  background:#fff;
+  border:1px solid #e8e0ef;
+  box-shadow:0 3px 10px rgba(49,20,65,.04);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  color:var(--brand);
+}
+.secondary-btn:active,.ghost-btn:active,.back-btn:active,.q-btn:active,.vote-btn:active{
+  background:#f8f4fb;
+}
+.banner-wrap{
+  background:#f6f0fa;
+  border:1px solid #eee7f4;
+  box-shadow:0 5px 18px rgba(49,20,65,.07);
+}
+.banner-btn{background:var(--btn);box-shadow:0 4px 12px rgba(53,16,68,.18)}
+.block{margin-top:23px}
+.block-head h2::before,.sub-title::before{
+  background:linear-gradient(180deg,#c7a8dd,#4b1760);
+}
+.carousel>.poster{scroll-snap-align:start}
+.poster{
+  border:1px solid #eee8f3;
+  border-radius:16px;
+  box-shadow:0 5px 16px rgba(35,18,45,.10);
+  background:#f4eff8;
+}
+.poster-ph{color:rgba(75,23,96,.16)}
+.poster-shade{background:linear-gradient(to top,rgba(25,12,32,.88) 0%,rgba(25,12,32,.38) 34%,transparent 68%)}
+.vip-tag{background:#4b1760;border:1px solid rgba(255,255,255,.24)}
+.more-card{
+  background:#fff;
+  border:1px dashed #c9b4d9;
+  box-shadow:none;
+}
+.more-arrow{background:var(--btn);box-shadow:0 4px 12px rgba(53,16,68,.18)}
+.segmented-in{
+  background:#f7f3fa;
+  border:1px solid #ece5f2;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.seg.active{
+  background:var(--btn);
+  box-shadow:0 3px 9px rgba(53,16,68,.17);
+}
+.search,.panel input[type=number],.panel input[type=file]{
+  background-color:#fff;
+  border:1px solid #e6deed;
+  box-shadow:none;
+}
+.search:focus,.panel input:focus{border-color:#a77ac5;outline:none}
+.md-photo{
+  background:#f5eff9;
+  border:1px solid #eee6f3;
+  box-shadow:0 8px 22px rgba(49,20,65,.10);
+}
+.md-role{color:#8d62ac}
+.vote-btn.on,.vp-btn.on,.ghost-btn.on{
+  background:#f0e7f6;
+  border-color:#d9c4e8;
+  color:#4b1760;
+}
+.vd-hero{background:#f5eff9}
+.vd-fade{background:linear-gradient(to top,#fff,rgba(255,255,255,.62) 55%,transparent)}
+.vd-title{color:var(--brand)}
+.vd-desc,.md-bio,.pre{color:#594d62}
+.round-back{
+  background:#fff;
+  border:1px solid #ece5f2;
+  box-shadow:0 3px 12px rgba(49,20,65,.12);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.q-menu{
+  background:#fff;
+  border:1px solid #e9e1ef;
+  box-shadow:0 12px 30px rgba(49,20,65,.14);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.q-opt.on{background:#f3ebf8;box-shadow:inset 0 0 0 1px #e1d1ec}
+.q-opt.on small{color:#8b62a7}
+.cast-photo{background:#f5eff9;border:2px solid #c9addb;box-shadow:0 4px 12px rgba(49,20,65,.10)}
+.bottom-nav{
+  background:rgba(255,255,255,.98);
+  border:1px solid #e9e3ef;
+  box-shadow:0 5px 22px rgba(49,20,65,.12);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.nav-item{color:#92879a}
+.nav-item.active{
+  color:#fff;
+  background:var(--btn);
+  box-shadow:0 4px 11px rgba(53,16,68,.20);
+}
+.card-number,.ref-link{background:#fbf9fd;border:1px dashed #c9b4d9}
+.avatar{background:var(--btn);box-shadow:0 4px 12px rgba(53,16,68,.18)}
+.stat-card b,.profile-card h2,.plan strong,.md-name,.sub-title{color:var(--brand)}
+.subview,.sub-gate{
+  background:#fff;
+}
+.sv-bar{
+  background:rgba(255,255,255,.98);
+  border-bottom:1px solid #eee8f3;
+  box-shadow:0 3px 12px rgba(49,20,65,.04);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.sub-card{
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(49,20,65,.09);
+}
+.toast{
+  background:#351044;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 8px 22px rgba(53,16,68,.22);
+}
+.kind-tag,.kind-pill{background:linear-gradient(135deg,#6b3982,#351044);box-shadow:0 3px 9px rgba(53,16,68,.22)}
+.studio-card .poster-img,.studio-logo .poster-img{background:#fbf9fd}
+.studio-card .poster-shade{background:linear-gradient(to top,rgba(25,12,32,.78),transparent 55%)}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:2px solid #a77ac5;
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
