@@ -67,7 +67,7 @@ input.search:focus{border-color:var(--ember)!important;box-shadow:0 0 0 4px rgba
 .ghost-btn.on{background:var(--ember)!important;border-color:var(--ember)!important;color:#2a0a05!important}
 .ghost-btn.on svg{fill:#2a0a05}
 .round-back{background:rgba(12,5,19,.66);border:1px solid var(--line);color:#fff;backdrop-filter:blur(10px)}
-.act-btn{background:var(--s2)!important;color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:19px 8px;font-size:13.5px;font-weight:700;box-shadow:none}
+.act-btn{background:var(--hot)!important;color:#2a0a05;border:0;border-radius:20px;padding:19px 8px;font-size:13.5px;font-weight:800;box-shadow:var(--hot-sh)}
 .act-btn:nth-child(1),.act-btn:nth-child(3){background:var(--hot)!important;color:#2a0a05;border:0;box-shadow:var(--hot-sh);font-weight:800}
 
 /* panellar */
@@ -138,3 +138,7 @@ input.search:focus{border-color:var(--ember)!important;box-shadow:0 0 0 4px rgba
 .sub-card h2{font-size:18px}
 .toast{border-radius:16px;font-weight:650;background:var(--s3);border:1px solid var(--line);color:var(--tx)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ichki sahifalar (studio, madel, video): bosh oynadagi fon bilan bir xil */
+.subview{background:radial-gradient(120% 55% at 85% -8%,rgba(139,77,255,.34),transparent 62%),radial-gradient(90% 40% at -10% 4%,rgba(255,90,54,.16),transparent 60%),var(--bg)!important;color:var(--tx)}
+.sv-bar{background:rgba(12,5,19,.72)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
