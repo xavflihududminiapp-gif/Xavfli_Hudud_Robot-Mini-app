@@ -217,3 +217,27 @@ html,body{background:#fff;color:var(--text)}body{background:#fff;background-atta
 .toast{background:rgba(43,17,55,.96);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 22px rgba(20,8,27,.20);font-size:12px}.sub-gate{background:rgba(255,255,255,.98)}.sub-card{border:1px solid #ece6f1;border-radius:20px;background:#fff;box-shadow:0 12px 35px rgba(35,14,47,.12);backdrop-filter:none}.kind-tag{border:1px solid rgba(255,255,255,.28);background:rgba(53,16,68,.92);box-shadow:0 3px 8px rgba(20,8,27,.18);backdrop-filter:blur(8px)}.kind-pill{background:var(--brand);box-shadow:none;border:0}.studio-card .poster-img,.studio-logo .poster-img{background:#f7f3fa}.studio-card .poster-shade{background:linear-gradient(to top,rgba(22,9,29,.82),transparent 58%)}.cast-item.studio .cast-photo{border-color:#e3d5eb}.cast-tag{color:#8b65a2}
 @media(min-width:560px){.app-shell,.sv-page{padding-left:22px;padding-right:22px}.topbar{margin-left:-22px;margin-right:-22px}.sv-bar{margin-left:-22px;margin-right:-22px;padding-left:22px;padding-right:22px}.carousel{margin-left:-22px;margin-right:-22px;padding-left:22px;padding-right:22px}}
 @media(max-width:360px){.app-shell{padding-left:14px;padding-right:14px}.nav-item small{font-size:8px}.stat-card{padding:12px}.act-btn{font-size:11.5px}.vp-btn{padding:0 9px}}
+
+/* v23 — requested polish */
+.topbar{height:12px;min-height:12px;padding:0;margin:0 -18px;background:#fff;border:0;box-shadow:none}
+.primary-btn,.btn-watch,.plan button,.act-btn,.secondary-btn,.ghost-btn,.banner-btn,.nav-item.active,.q-btn,.back-btn,.seg.active,.more-arrow,.vote-btn.on,.kind-pill,.round-back,.sub-card .primary-btn{background:#351044!important;color:#fff!important;border-color:#351044!important}
+.primary-btn,.btn-watch,.plan button,.act-btn{box-shadow:0 5px 14px rgba(53,16,68,.15)}
+.secondary-btn,.ghost-btn,.back-btn,.q-btn,.vote-btn,.seg:not(.active){border:1px solid #351044!important}
+.act-btn:nth-child(1),.act-btn:nth-child(3){background:#351044!important}
+.nav-item.active{background:#351044!important}.nav-item:not(.active){background:#fff;color:#766a80}
+.search{display:block;width:100%;min-height:50px;padding:14px 15px 14px 46px!important;color:#24172b!important;background-color:#fff!important;border:1.5px solid #9a7bab!important;border-radius:14px!important;box-shadow:0 2px 0 rgba(53,16,68,.04),0 0 0 3px rgba(53,16,68,.055)!important;font-size:14px!important;font-weight:500;opacity:1!important;background-position:15px center!important;background-size:19px!important}
+.search::placeholder{color:#82758d!important;opacity:1!important}.search:focus{border-color:#351044!important;box-shadow:0 0 0 4px rgba(53,16,68,.12)!important}
+.studio-card .poster-img{object-fit:contain!important;padding:12px!important;background:#f5f1f8!important;border-radius:15px}
+.studio-card .poster-shade{background:linear-gradient(to top,rgba(27,10,35,.88),rgba(27,10,35,.22) 42%,transparent 75%)!important}
+.studio-logo{background:#f5f1f8!important;border:1px solid #e7dced!important;overflow:hidden}
+.studio-logo .poster-img{width:100%;height:100%;object-fit:contain!important;padding:18px!important;background:#f5f1f8!important}
+.cast-item.studio .cast-photo{overflow:hidden;background:#f5f1f8!important}.cast-item.studio .poster-img{object-fit:contain!important;padding:7px!important;background:#f5f1f8!important}
+.plans{display:grid;grid-template-columns:1fr;gap:13px;margin-top:20px}
+.plan{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px;padding:18px 17px!important;border:1px solid #e8dfed!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#fbf8fd)!important;box-shadow:0 7px 20px rgba(53,16,68,.07)!important;overflow:hidden}
+.plan:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#351044}
+.plan strong{font-size:16px!important;color:#351044;letter-spacing:-.25px}.plan small{font-size:12px!important;color:#7e7187}
+.plan button{grid-column:2;grid-row:1 / span 2;min-width:104px;padding:12px 14px!important;border-radius:12px!important;font-weight:750}
+#vip-page>.page-title{margin-top:18px}#vip-page>.muted{max-width:440px}
+#vip-page .balance-line{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding:16px 18px;border-radius:15px;background:#f6f1f9;border:1px solid #e8dced;color:#4a3555}
+#vip-page .balance-line b{color:#351044;font-size:18px}
+@media(max-width:360px){.plan{padding:15px 13px!important}.plan button{min-width:88px;padding:11px 10px!important}}
