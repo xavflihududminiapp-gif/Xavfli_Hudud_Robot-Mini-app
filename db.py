@@ -60,6 +60,8 @@ CREATE INDEX IF NOT EXISTS idx_models_gender ON models(gender,name_key);
 # (jadval, ustun, ta’rif) — eski bazalar uchun xavfsiz migratsiya
 MIGRATIONS = [
     ("users", "referral_balance", "INTEGER DEFAULT 0"),
+    ("users", "age_ok", "INTEGER DEFAULT 0"),  # bot ichida 18+ tasdiqlanganmi
+    ("users", "ref_pending", "INTEGER DEFAULT 0"),  # referral puli hali berilmagan
     ("topups", "rejection_reason", "TEXT"),
     ("topups", "receipt_unique", "TEXT"),
     ("topups", "user_notice_chat", "INTEGER"),
@@ -705,6 +707,23 @@ class Database:
     # -------------------------------------------------------------- referrals
     async def referrals_count(self, uid):
         return (await self._one("SELECT COUNT(*) n FROM referrals WHERE referrer_id=?", (uid,)))["n"]
+
+    async def accept_age(self, uid):
+        await self._exec("UPDATE users SET age_ok=1 WHERE user_id=?", (uid,))
+
+    async def mark_ref_pending(self, uid):
+        await self._exec("UPDATE users SET ref_pending=1 WHERE user_id=?", (uid,))
+
+    async def take_pending_referral(self, uid):
+        """Kutilayotgan referralni bir marta qaytaradi (18+ tasdiqlangan bo‘lsa)."""
+        async with self.tx() as c:
+            cur = await c.execute(
+                "SELECT referred_by FROM users WHERE user_id=? AND ref_pending=1 AND age_ok=1", (uid,))
+            r = await cur.fetchone()
+            if not r:
+                return None
+            await c.execute("UPDATE users SET ref_pending=0 WHERE user_id=?", (uid,))
+        return r["referred_by"]
 
     async def credit_referral(self, new_user, referrer, bonus) -> bool:
         if not referrer or referrer == new_user:

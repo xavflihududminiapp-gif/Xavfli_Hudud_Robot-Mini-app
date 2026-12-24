@@ -19,7 +19,7 @@ from aiogram.types import BufferedInputFile
 import keyboards as kb
 from config import ADMIN_ID, CHANNEL_URL, MIN_TOPUP, MAX_TOPUP, MAX_PENDING_TOPUPS
 
-from access import subscribed
+from access import subscribed, settle_referral
 from timeutil import fmt_local, parse
 from utils import money, safe_call, username_text
 
@@ -170,6 +170,8 @@ def create_app(bot, db, bot_token: str, web_dir: str = "webapp") -> FastAPI:
     async def me(auth=Depends(current_user)):
         identity, user = auth
         is_subscribed = await subscribed(bot, db, identity["id"])
+        if is_subscribed:
+            await settle_referral(bot, db, identity["id"])
         vip_active = await db.vip(identity["id"])
         referrals = await db.referrals_count(identity["id"])
         vip_until = user["vip_until"] if vip_active else None

@@ -5,8 +5,12 @@ import asyncio
 import logging
 import time
 
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
+
+from config import MINI_APP_URL
 from keyboards import blocked_menu, channels_kb
-from utils import delete_quietly
+from pushes import push
+from utils import delete_quietly, money, safe_call
 
 log = logging.getLogger(__name__)
 
@@ -16,6 +20,31 @@ NO_ACCESS = "Botdan foydalanish huquqingiz cheklangan."
 
 _SUB_TTL = 3  # soniya: faqat MUVAFFAQIYATLI tekshiruv eslab qolinadi (kanaldan chiqsa, deyarli darrov seziladi)
 _sub_ok: dict[int, float] = {}
+
+
+AGE_TEXT = ("🔞 Yosh chegarasi\n\nBotdan faqat 18 yoshga to‘lgan foydalanuvchilar foydalanishi mumkin.\n\n"
+            "Men 18 yoshga to‘lganman va qoidalarga rozilik bildiraman.")
+AGE_DENIED = "Kirish uchun 18 yoshga to‘lgan bo‘lishingiz va qoidalarga rozi bo‘lishingiz shart."
+
+
+def age_kb() -> InlineKeyboardMarkup:
+    rows = [[InlineKeyboardButton(text="Ha", callback_data="age_yes"),
+             InlineKeyboardButton(text="Yo‘q", callback_data="age_no")]]
+    if MINI_APP_URL:
+        url = MINI_APP_URL.split("?")[0].rstrip("/") + "/legal.html"
+        rows.append([InlineKeyboardButton(text="Qoidalar va maxfiylik siyosati", web_app=WebAppInfo(url=url))])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+async def settle_referral(bot, db, uid: int) -> None:
+    """Do‘st 18+ ni tasdiqlab, majburiy kanallarga a’zo bo‘lgandan keyingina referral pulini beradi."""
+    referrer = await db.take_pending_referral(uid)
+    if not referrer:
+        return
+    bonus = int(await db.setting("referral_bonus") or 500)
+    if await db.credit_referral(uid, referrer, bonus):
+        await safe_call(lambda: push(
+            bot, referrer, f"Do‘stingiz botga qo‘shildi! Referral balansingizga {money(bonus)} so‘m qo‘shildi."))
 
 
 def invalidate_sub_cache() -> None:

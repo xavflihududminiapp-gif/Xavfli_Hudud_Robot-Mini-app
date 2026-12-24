@@ -3,7 +3,7 @@ import time
 from aiogram import BaseMiddleware
 from aiogram.types import CallbackQuery, Message
 
-from access import ask_sub, subscribed
+from access import AGE_TEXT, age_kb, ask_sub, subscribed
 from config import is_owner
 from utils import delete_quietly
 
@@ -54,7 +54,29 @@ class WorkflowCleanupMiddleware(BaseMiddleware):
 
 
 # Obuna tekshirilmaydigan callbacklar (ularning o‘zi tekshiradi)
-_SUB_EXEMPT_CALLBACKS = {"check_sub", "noop"}
+_SUB_EXEMPT_CALLBACKS = {"check_sub", "noop", "age_yes", "age_no"}
+
+
+class AgeMiddleware(BaseMiddleware):
+    """18+ tasdiqlanmaguncha shaxsiy chatdagi amallar to‘xtatiladi (/start o‘zi tekshiradi)."""
+
+    async def __call__(self, handler, event, data):
+        user, db = data.get("event_from_user"), data.get("db")
+        if not user or user.is_bot or db is None or is_owner(user.id) or db.is_admin(user.id):
+            return await handler(event, data)
+        is_call = isinstance(event, CallbackQuery)
+        target = event.message if is_call else event
+        if target is None or target.chat.type != "private" \
+                or (is_call and event.data in ("age_yes", "age_no", "noop")) \
+                or (not is_call and (event.text or "").startswith("/start")):
+            return await handler(event, data)
+        u = await db.user(user.id)
+        if not u or u["blocked"] or u["age_ok"]:
+            return await handler(event, data)
+        if is_call:
+            await event.answer()
+        await target.answer(AGE_TEXT, reply_markup=age_kb())
+        return None
 
 
 class SubscriptionMiddleware(BaseMiddleware):

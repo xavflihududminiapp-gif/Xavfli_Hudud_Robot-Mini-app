@@ -17,7 +17,7 @@ from handlers.ads import router as ads_router
 from handlers.messaging import router as messaging_router
 from pushes import TrackingBot
 from handlers.user import router as user_router
-from middlewares import SubscriptionMiddleware, ThrottleMiddleware, WorkflowCleanupMiddleware
+from middlewares import AgeMiddleware, SubscriptionMiddleware, ThrottleMiddleware, WorkflowCleanupMiddleware
 from notifications import vip_notice_loop
 from webapp import create_app
 
@@ -71,6 +71,9 @@ async def main() -> None:
     throttle = ThrottleMiddleware()
     dp.message.outer_middleware(throttle)
     dp.callback_query.outer_middleware(throttle)
+    age = AgeMiddleware()
+    dp.message.outer_middleware(age)
+    dp.callback_query.outer_middleware(age)
     subscription = SubscriptionMiddleware()
     dp.message.outer_middleware(subscription)
     dp.callback_query.outer_middleware(subscription)
