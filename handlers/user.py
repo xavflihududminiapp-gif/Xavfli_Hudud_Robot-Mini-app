@@ -11,8 +11,8 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import (InlineKeyboardButton, InlineKeyboardMarkup,
                            InputMediaVideo, WebAppInfo)
 
-from access import (BLOCKED_TEXT, NO_ACCESS, ask_sub, guard_call, guard_message,
-                    subscribed)
+from access import (AGE_DENIED, AGE_TEXT, BLOCKED_TEXT, NO_ACCESS, age_kb, ask_sub, guard_call,
+                    guard_message, settle_referral, subscribed)
 from config import ADMIN_ID, CHANNEL_URL, MAX_PENDING_TOPUPS, MAX_TOPUP, MINI_APP_URL, MIN_TOPUP, is_owner
 from db import Database
 from keyboards import (admin_menu, back_kb, blocked_menu, confirm_kb, main_menu,
@@ -221,14 +221,17 @@ async def start(m: types.Message, command: CommandObject, db: Database, bot: Bot
 
     if is_new:
         valid_ref = ref if ref and ref != uid else None
-        credited = False
         if valid_ref:
-            bonus = int(await db.setting("referral_bonus") or 500)
-            credited = await db.credit_referral(uid, valid_ref, bonus)
-            if credited:
-                await safe_call(lambda: push(
-                    bot, valid_ref, f"Do‘stingiz botga qo‘shildi! Referral balansingizga {money(bonus)} so‘m qo‘shildi."))
+            await db.mark_ref_pending(uid)  # pul 18+ va obunadan keyin beriladi
         await notify_new_user(bot, m.from_user, valid_ref if valid_ref and await db.user(valid_ref) else None)
+
+    if not u["age_ok"]:
+        if old_ui_id:
+            await safe_call(lambda: bot.delete_message(old_ui_chat, old_ui_id))
+        msg = await m.answer(AGE_TEXT, reply_markup=age_kb())
+        await state.update_data(ui_message_id=msg.message_id, ui_chat_id=msg.chat.id,
+                                pending_video=video_id, need_menu=is_new)
+        return msg
 
     if not await subscribed(bot, db, uid):
         if old_ui_id:
@@ -238,6 +241,7 @@ async def start(m: types.Message, command: CommandObject, db: Database, bot: Bot
         prompt = await ask_sub(m, db)
         await state.update_data(ui_message_id=prompt.message_id, ui_chat_id=prompt.chat.id)
         return prompt
+    await settle_referral(bot, db, uid)
     if video_id is not None:
         if old_ui_id:
             await safe_call(lambda: bot.delete_message(old_ui_chat, old_ui_id))
@@ -257,6 +261,7 @@ async def check(call: types.CallbackQuery, db: Database, bot: Bot, state: FSMCon
     if not await subscribed(bot, db, call.from_user.id, use_cache=False):
         return await call.answer("Hali barcha kanallarga qo‘shilmadingiz yoki so‘rovingiz qabul qilinmadi.",
                                  show_alert=True)
+    await settle_referral(bot, db, call.from_user.id)
     await delete_quietly(call.message)
     data = await state.get_data()
     pending = data.get("pending_video")
@@ -268,6 +273,25 @@ async def check(call: types.CallbackQuery, db: Database, bot: Bot, state: FSMCon
     else:
         await welcome(call.message, bot, db, call.from_user, state=state)
     await call.answer()
+
+
+@router.callback_query(F.data == "age_yes")
+async def age_yes(call: types.CallbackQuery, db: Database, bot: Bot, state: FSMContext):
+    u = await db.user(call.from_user.id)
+    if not u or u["blocked"]:
+        return await call.answer(NO_ACCESS, show_alert=True)
+    await db.accept_age(call.from_user.id)
+    if await subscribed(bot, db, call.from_user.id, use_cache=False):
+        return await check(call, db, bot, state)
+    prompt = await ask_sub(call.message, db)
+    if prompt:
+        await state.update_data(ui_message_id=prompt.message_id, ui_chat_id=prompt.chat.id)
+    await call.answer()
+
+
+@router.callback_query(F.data == "age_no")
+async def age_no(call: types.CallbackQuery):
+    await call.answer(AGE_DENIED, show_alert=True)
 
 
 @router.callback_query(F.data == "noop")
@@ -720,6 +744,11 @@ async def _send_ref_link(target, uid, bot, db, edit=False):
             [InlineKeyboardButton(text="Orqaga", callback_data="umenu:cabinet")]]))
 
 
+async def ref_intro(db) -> str:
+    """Tushuntirish matni: summa admin paneldagi sozlamadan olinadi."""
+    return REF_INTRO.replace("500", str(await db.setting("referral_bonus") or 500))
+
+
 @router.callback_query(F.data == "referral")
 async def referral(call: types.CallbackQuery, db: Database, bot: Bot, state: FSMContext):
     if not await guard_call(call, db, bot, sub_alert="Avval majburiy kanallarga obuna bo‘ling."):
@@ -728,7 +757,7 @@ async def referral(call: types.CallbackQuery, db: Database, bot: Bot, state: FSM
     await state.update_data(ui_message_id=call.message.message_id, ui_chat_id=call.message.chat.id)
     u = await db.user(call.from_user.id)
     if not u["rules_accepted"]:
-        await call.message.edit_text(REF_INTRO, reply_markup=rows_kb([("Qoidalar", "ref_rules"), ("Orqaga", "umenu:cabinet")]))
+        await call.message.edit_text(await ref_intro(db), reply_markup=rows_kb([("Qoidalar", "ref_rules"), ("Orqaga", "umenu:cabinet")]))
     else:
         await _send_ref_link(call.message, call.from_user.id, bot, db, edit=True)
     await call.answer()
@@ -746,8 +775,8 @@ async def ref_rules(call: types.CallbackQuery, db: Database, bot: Bot):
 
 
 @router.callback_query(F.data == "refback")
-async def ref_back(call: types.CallbackQuery):
-    await call.message.edit_text(REF_INTRO, reply_markup=rows_kb([("Qoidalar", "ref_rules"), ("Orqaga", "umenu:cabinet")]))
+async def ref_back(call: types.CallbackQuery, db: Database):
+    await call.message.edit_text(await ref_intro(db), reply_markup=rows_kb([("Qoidalar", "ref_rules"), ("Orqaga", "umenu:cabinet")]))
     await call.answer()
 
 
