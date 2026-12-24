@@ -280,6 +280,7 @@ async function renderVideo(el, id) {
   catch (e) { if (el.isConnected) el.innerHTML = `<div class="sv-bar">${backBtn()}</div><div class="empty">Video topilmadi.</div>`; return showError(e); }
   if (!el.isConnected) return;
   const saveLabel = () => `${ICON_SAVE}<span>${v.saved ? 'Saqlangan' : 'Saqlash'}</span>`;
+  const ICON_SHARE = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>';
   el.innerHTML = '<div class="vd-hero"><button class="round-back" data-back aria-label="Chiqish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'
     + '<div class="poster-ph">B</div>' + (v.has_cover ? `<img class="poster-img" data-src="${coverPath(v.id)}" alt="">` : '')
     + '<div class="vd-fade"></div></div><div class="vd-body">'
@@ -293,7 +294,8 @@ async function renderVideo(el, id) {
     + '<div class="vote-pill">'
     + `<button class="vp-btn ${v.my_vote === 1 ? 'on' : ''}" data-vote="1" aria-label="Yoqdi"><i>👍🏻</i><span>${fmt(v.likes)}</span></button>`
     + `<button class="vp-btn ${v.my_vote === -1 ? 'on' : ''}" data-vote="-1" aria-label="Yoqmadi"><i>👎🏻</i><span>${fmt(v.dislikes)}</span></button></div>`
-    + `<button class="ghost-btn ${v.saved ? 'on' : ''}" data-save>${saveLabel()}</button></div>`
+    + `<button class="ghost-btn ${v.saved ? 'on' : ''}" data-save>${saveLabel()}</button>`
+    + `<button class="ghost-btn" data-share>${ICON_SHARE}<span>Ulashish</span></button></div>`
     + (v.description ? `<p class="vd-desc">${esc(v.description)}</p>` : '')
     + (v.models.length || v.studio ? '<h3 class="sub-title">Ishtirok etganlar</h3><div class="cast">'
       + (v.studio ? `<button class="cast-item studio" data-studio="${v.studio.id}"><div class="cast-photo"><div class="poster-ph">${esc(initial(v.studio.name))}</div>`
@@ -320,6 +322,11 @@ async function renderVideo(el, id) {
     openBot(q ? `video_${v.id}_${q}` : `video_${v.id}`);
   });
   const saveBtn = el.querySelector('[data-save]');
+  el.querySelector('[data-share]').addEventListener('click', () => {
+    const u = state.me?.bot_username; if (!u) return toast('Bot manzili topilmadi.');
+    const link = `https://t.me/${u}?start=video_${v.id}`;
+    openLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(v.title || '')}`);
+  });
   el.querySelector('.vote-pill').addEventListener('click', async e => {
     const b = e.target.closest('[data-vote]'); if (!b || b.disabled) return;
     b.disabled = true;
@@ -554,8 +561,26 @@ $('sub-check').addEventListener('click', async () => {
   } catch (e) { showError(e); } finally { b.disabled = false; }
 });
 
+const AGE_KEY = 'xh_age18_v1';
+const ageOk = () => { try { return localStorage.getItem(AGE_KEY) === '1'; } catch (_) { return false; } };
+function askAge() {
+  return new Promise(res => {
+    const g = $('age-gate'); g.classList.remove('hidden'); document.body.classList.add('locked');
+    $('age-yes').onclick = () => { try { localStorage.setItem(AGE_KEY, '1'); } catch (_) {} g.classList.add('hidden'); document.body.classList.remove('locked'); res(); };
+    $('age-no').onclick = () => { $('age-warn').classList.add('show'); try { tg?.HapticFeedback?.notificationOccurred('error'); } catch (_) {} };
+  });
+}
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-doc]');
+  if (d && window.XH_DOCS?.[d.dataset.doc]) {
+    const x = window.XH_DOCS[d.dataset.doc]; $('doc-title').textContent = x.title; $('doc-body').innerHTML = x.html;
+    $('doc-sheet').classList.remove('hidden'); $('doc-scroll').scrollTop = 0;
+  } else if (e.target.closest('[data-doc-close]')) $('doc-sheet').classList.add('hidden');
+});
+
 async function boot() {
   if (!initData) { $('home-body').innerHTML = '<div class="empty">Mini App Telegram ichidan ochilishi kerak.</div>'; return; }
+  if (!ageOk()) await askAge();
   try {
     const m = await loadMe();
     if (!m.is_subscribed) { showGate(m.channels); return; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0513"><meta name="color-scheme" content="dark"><title>XAVFLI HUDUD</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@500;600;700&display=swap"><link rel="stylesheet" href="/style.css?v=26"><link rel="stylesheet" href="/premium.css?v=27"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@500;600;700&display=swap"><link rel="stylesheet" href="/style.css?v=26"><link rel="stylesheet" href="/premium.css?v=28"><script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -59,11 +59,12 @@
 <div class="stat-card"><span>Referral balans</span><b id="profile-ref-balance">—</b><small>so‘m</small></div>
 </div>
 <div class="action-grid">
-<button class="act-btn" data-goto="topup">Hisobni to‘ldirish</button>
-<button class="act-btn" data-goto="referral">Pul ishlash</button>
-<button class="act-btn" data-goto="vip">VIP sotib olish</button>
-<button class="act-btn" data-goto="about">Bot haqida</button>
+<button class="act-btn" data-goto="topup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><path d="M16 13.5h2"/></svg><span>Hisobni to‘ldirish</span></button>
+<button class="act-btn" data-goto="referral"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.3c-.4-.9-1.3-1.3-2.6-1.3-1.5 0-2.5.8-2.5 1.9 0 2.7 5 1.2 5 4 0 1.2-1.1 2.1-2.6 2.1-1.3 0-2.3-.5-2.8-1.5M12 6.4V8m0 8v1.6"/></svg><span>Pul ishlash</span></button>
+<button class="act-btn" data-goto="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.6 4.2L12 5l4.4 7.2L21 8l-1.8 11H4.8z"/></svg><span>VIP sotib olish</span></button>
+<button class="act-btn" data-goto="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6"/></svg><span>Bot haqida</span></button>
 </div>
+<div class="legal-links"><button data-doc="rules">Bot qoidalari</button><button data-doc="privacy">Maxfiylik siyosati</button></div>
 </section>
 </main>
 </div>
@@ -79,8 +80,10 @@
 </nav>
 
 <div id="sub-gate" class="sub-gate hidden"><div class="sub-card"><span class="eyebrow">MAJBURIY A’ZOLIK</span><h2>Kanallarga obuna bo‘ling</h2><p class="muted">Mini App’dan foydalanish uchun quyidagi kanallarga a’zo bo‘ling, so‘ng «Tekshirish» tugmasini bosing.</p><div id="sub-channels"></div><button id="sub-check" class="primary-btn">Tekshirish</button></div></div>
+<div id="age-gate" class="age-gate hidden"><div class="age-card"><div class="age-badge">18+</div><h2>Yosh chegarasi</h2><p class="muted">Xavfli Hudud faqat voyaga yetgan foydalanuvchilar uchun. Davom etishdan oldin quyidagilarni tasdiqlang.</p><p class="age-ask">Men 18 yoshga to‘lganman va qoidalarga rozilik bildiraman.</p><div class="age-btns"><button class="primary-btn" id="age-yes">Ha</button><button class="age-no" id="age-no">Yo‘q</button></div><p class="age-warn" id="age-warn">Kirish uchun 18 yoshga to‘lgan bo‘lishingiz va qoidalarga rozi bo‘lishingiz shart.</p><div class="age-links"><button data-doc="rules">Bot qoidalari</button><span>•</span><button data-doc="privacy">Maxfiylik siyosati</button></div></div></div>
+<div id="doc-sheet" class="doc-sheet hidden"><div class="doc-bar"><button data-doc-close aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="doc-title"></b></div><div class="doc-scroll" id="doc-scroll"><div id="doc-body"></div></div></div>
 <div class="toast" id="toast"></div>
-<script src="/app.js?v=22"></script>
+<script src="/legal.js?v=1"></script><script src="/app.js?v=23"></script>
 
 </body>
 </html>
